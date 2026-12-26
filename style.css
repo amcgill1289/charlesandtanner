@@ -43,8 +43,6 @@ img { display: block }
 .game { background: var(--dusk); color: #fff; padding: clamp(64px, 8vw, 136px) var(--edge); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px clamp(40px, 6vw, 112px); align-items: center }
 .game h2 { font-size: clamp(2.75rem, 5vw, 5rem) }
 .game p { margin-top: 22px; max-width: 31em; color: #d9dde8 }
-.game .get { display: inline-block; margin-top: 34px; background: #fff; color: var(--ink); font-weight: 600; line-height: 1.2; padding: 16px 28px; border-radius: 4px; text-decoration: none }
-.game .get:hover { background: #f0dcb8 }
 .game .soon { margin-top: 16px; font-size: 1rem; color: #b4bbcc }
 .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.5vw, 24px) }
 .shots img { width: 100%; height: auto; border-radius: clamp(10px, 1.3vw, 20px) }
@@ -60,8 +58,47 @@ img { display: block }
 .foot { padding: 28px var(--edge) 40px; display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 1rem; color: var(--quiet) }
 .foot span { margin-right: auto }
 
+/* ---------- how we work ---------- */
+.ways { padding: clamp(64px, 8vw, 136px) var(--edge) 0 }
+.ways h2 { font-size: clamp(2.5rem, 4.2vw, 4.2rem) }
+.ways > div { margin-top: clamp(28px, 3.4vw, 56px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(28px, 4vw, 72px) }
+.ways h3 { margin: 0; font: 600 1.25rem/1.3 Instrument, "Helvetica Neue", Arial, sans-serif }
+.ways p { margin-top: 10px; max-width: 32em }
+
+/* ---------- the page of the game ---------- */
+.lede { background: var(--dusk); color: #fff }
+.lede img { width: 100%; height: auto; aspect-ratio: 12 / 5; object-fit: cover }
+.intro { padding: clamp(40px, 5.4vw, 92px) var(--edge) clamp(56px, 7vw, 120px); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px clamp(40px, 6vw, 112px); align-items: end }
+.intro h1 { font-size: clamp(3.5rem, 9.4vw, 9.5rem); line-height: .95; letter-spacing: -.022em; margin-left: -.04em }
+.intro p { font-size: clamp(1.1875rem, 1.5vw, 1.4375rem); line-height: 1.5; color: #d9dde8 }
+.get { display: inline-block; margin-top: 30px; background: #fff; color: var(--ink); font-weight: 600; line-height: 1.2; padding: 16px 28px; border-radius: 4px; text-decoration: none }
+.get:hover { background: #f0dcb8 }
+.intro .soon { margin-top: 16px; font-size: 1rem; color: #b4bbcc }
+
+.courses { padding: clamp(64px, 8vw, 136px) var(--edge) }
+.courses h2, .turn h2 { font-size: clamp(2.5rem, 4.2vw, 4.2rem) }
+.plates { margin-top: clamp(32px, 4vw, 64px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 4.4vw, 72px) clamp(20px, 3vw, 48px) }
+.plates figure { margin: 0 }
+.plates img { width: 100%; height: auto; border-radius: 4px }
+.plates figcaption { margin-top: 16px; color: var(--quiet) }
+.plates b { display: block; color: var(--ink); font: 400 1.875rem/1.1 Caslon, Georgia, serif; letter-spacing: -.012em; margin-bottom: 6px }
+
+.play { background: var(--dusk); color: #fff; padding: clamp(64px, 8vw, 136px) var(--edge); display: grid; gap: clamp(72px, 9vw, 152px) }
+.turn { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 40px clamp(40px, 7vw, 128px); align-items: center }
+.turn img { width: 100%; max-width: 380px; height: auto; border-radius: clamp(18px, 2vw, 28px) }
+.turn:nth-child(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr) }
+.turn:nth-child(even) img { order: 1; justify-self: end }
+.turn p { margin-top: 20px; max-width: 34em; color: #d9dde8 }
+.firm + .firm { padding-top: 0 }
+.told dt { color: var(--ink); font-weight: 600 }
+.told dd { font-weight: 400 }
+.firm dd, .turn p, .ways p { text-wrap: pretty }
+
 /* ---------- support and privacy ---------- */
-.top { padding: 26px var(--edge); border-bottom: 1px solid var(--line) }
+.top { padding: 22px var(--edge); border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 32px }
+.top nav { display: flex; gap: clamp(18px, 2.4vw, 36px); font-size: 1.0625rem }
+.top nav a { text-decoration: none; padding: 6px 0 }
+.top nav a:hover, .top nav [aria-current] { text-decoration: underline }
 .brand { font-size: 1.75rem; text-decoration: none }
 .page { padding: clamp(40px, 6vw, 88px) var(--edge) clamp(56px, 8vw, 120px); max-width: calc(42rem + 2 * var(--edge)) }
 .page h1 { font-size: clamp(2.5rem, 5.4vw, 4rem) }
@@ -74,7 +111,15 @@ img { display: block }
 .page b { font-weight: 600 }
 
 @media (max-width: 860px) {
-  .game, .firm { grid-template-columns: minmax(0, 1fr) }
+  .game, .firm, .intro { grid-template-columns: minmax(0, 1fr) }
+  .ways > div { grid-template-columns: minmax(0, 1fr) }
+}
+@media (max-width: 700px) {
+  .lede img { aspect-ratio: 3 / 2 }
+  .plates { grid-template-columns: minmax(0, 1fr) }
+  .turn, .turn:nth-child(even) { grid-template-columns: minmax(0, 1fr) }
+  .turn:nth-child(even) img { order: 0 }
+  .turn img, .turn:nth-child(even) img { max-width: 300px; justify-self: center }
 }
 @media (max-aspect-ratio: 1/1) {
   .scene { --w: max(100cqw, 75cqh); left: calc((100cqw - var(--w)) * .41); aspect-ratio: 540 / 720 }
