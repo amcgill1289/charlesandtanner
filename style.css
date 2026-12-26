@@ -1,0 +1,91 @@
+/* Charles & Tanner LLC */
+@font-face { font-family: Caslon; font-style: normal; font-weight: 400; src: url(fonts/caslon-display.woff2) format("woff2"); font-display: swap }
+@font-face { font-family: Caslon; font-style: italic; font-weight: 400; src: url(fonts/caslon-italic.woff2) format("woff2"); font-display: swap }
+@font-face { font-family: Instrument; font-weight: 400; src: url(fonts/instrument-400.woff2) format("woff2"); font-display: swap }
+@font-face { font-family: Instrument; font-weight: 600; src: url(fonts/instrument-600.woff2) format("woff2"); font-display: swap }
+
+:root {
+  --paper: #ffffff;
+  --ink: #1b2130;       /* the darkest cloud */
+  --dusk: #262d40;
+  --quiet: #565f72;
+  --line: #d6dae2;
+  --straw: #dba24b;     /* the grass in the evening */
+  --edge: clamp(22px, 5.4vw, 88px);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box }
+html { -webkit-text-size-adjust: 100% }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.125rem/1.6 Instrument, "Helvetica Neue", Arial, sans-serif }
+h1, h2, p, dl, dd { margin: 0 }
+h1, h2, .brand { font-family: Caslon, "Libre Caslon Display", Georgia, serif; font-weight: 400; letter-spacing: -.012em; line-height: 1.04; text-wrap: balance }
+.amp { font-style: italic; letter-spacing: 0 }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em }
+a:hover { text-decoration-thickness: 2px }
+a:focus-visible { outline: 3px solid var(--straw); outline-offset: 4px; border-radius: 2px }
+img { display: block }
+
+/* ---------- the evening ---------- */
+.hero { position: relative; height: 100vh; height: 100svh; min-height: 540px; max-height: 1200px; overflow: hidden; container-type: size; background: #a9a4ad; color: #fff }
+.scene { --w: max(100cqw, 187.5cqh); position: absolute; bottom: 0; left: calc((100cqw - var(--w)) * .58); width: var(--w); aspect-ratio: 1200 / 640 }
+.scene img { width: 100%; height: 100% }
+.scene .wheel { position: absolute; left: 51.1667%; top: 46.25%; width: 9.3333%; height: auto; aspect-ratio: 1 }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(27 33 48 / .62), rgb(27 33 48 / .30) 38%, rgb(27 33 48 / 0) 62%) }
+.over { position: absolute; z-index: 1; inset: 0; padding: clamp(20px, 3.2vw, 44px) var(--edge); display: flex; flex-direction: column }
+.over nav { display: flex; justify-content: flex-end; gap: clamp(20px, 2.6vw, 40px); font-size: 1.0625rem }
+.over nav a { text-decoration: none; padding: 6px 0 }
+.over nav a:hover { text-decoration: underline }
+.over h1 { margin-top: clamp(20px, 5cqh, 64px); font-size: min(12.2cqw, 25cqh); line-height: .95; letter-spacing: -.022em; margin-left: -.045em }
+.over p { margin-top: clamp(14px, 2.4cqh, 28px); max-width: 44em; font-size: clamp(1.1875rem, 1.7cqw, 1.625rem); line-height: 1.45 }
+
+/* ---------- what we make ---------- */
+.game { background: var(--dusk); color: #fff; padding: clamp(64px, 8vw, 136px) var(--edge); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px clamp(40px, 6vw, 112px); align-items: center }
+.game h2 { font-size: clamp(2.75rem, 5vw, 5rem) }
+.game p { margin-top: 22px; max-width: 31em; color: #d9dde8 }
+.game .get { display: inline-block; margin-top: 34px; background: #fff; color: var(--ink); font-weight: 600; line-height: 1.2; padding: 16px 28px; border-radius: 4px; text-decoration: none }
+.game .get:hover { background: #f0dcb8 }
+.game .soon { margin-top: 16px; font-size: 1rem; color: #b4bbcc }
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.5vw, 24px) }
+.shots img { width: 100%; height: auto; border-radius: clamp(10px, 1.3vw, 20px) }
+
+/* ---------- the company ---------- */
+.firm { padding: clamp(64px, 8vw, 136px) var(--edge); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(40px, 6vw, 112px) }
+.firm h2 { font-size: clamp(2.5rem, 4.2vw, 4.2rem) }
+.firm dl > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 4px 24px; padding: 20px 0; border-top: 1px solid var(--line) }
+.firm dl > div:last-child { border-bottom: 1px solid var(--line) }
+.firm dt { color: var(--quiet) }
+.firm dd { font-weight: 600; overflow-wrap: anywhere }
+
+.foot { padding: 28px var(--edge) 40px; display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 1rem; color: var(--quiet) }
+.foot span { margin-right: auto }
+
+/* ---------- support and privacy ---------- */
+.top { padding: 26px var(--edge); border-bottom: 1px solid var(--line) }
+.brand { font-size: 1.75rem; text-decoration: none }
+.page { padding: clamp(40px, 6vw, 88px) var(--edge) clamp(56px, 8vw, 120px); max-width: calc(42rem + 2 * var(--edge)) }
+.page h1 { font-size: clamp(2.5rem, 5.4vw, 4rem) }
+.page .lead { margin-top: 20px; font-size: 1.3125rem; line-height: 1.5; color: var(--quiet) }
+.page .lead a { color: var(--ink) }
+.page h2 { margin-top: 52px; font-size: 1.75rem; line-height: 1.15 }
+.page p, .page ol { margin: 12px 0 0 }
+.page ol { padding-left: 1.3em }
+.page li + li { margin-top: 6px }
+.page b { font-weight: 600 }
+
+@media (max-width: 860px) {
+  .game, .firm { grid-template-columns: minmax(0, 1fr) }
+}
+@media (max-aspect-ratio: 1/1) {
+  .scene { --w: max(100cqw, 75cqh); left: calc((100cqw - var(--w)) * .41); aspect-ratio: 540 / 720 }
+  .scene .wheel { left: 33.3333%; top: 52.5%; width: 15.5556% }
+  .hero::after { background: linear-gradient(180deg, rgb(27 33 48 / .60), rgb(27 33 48 / .34) 36%, rgb(27 33 48 / 0) 58%) }
+  .over nav { justify-content: space-between; gap: 14px; font-size: 1rem }
+  .over h1 { margin-top: clamp(28px, 7cqh, 84px); font-size: min(20.5cqw, 17cqh); line-height: .92 }
+  .over p { max-width: 19em; text-wrap: balance }
+  .over h1 .amp { display: inline-block }
+}
+@media (max-width: 480px) {
+  .foot span { flex: 1 0 100% }
+  .firm dl > div { grid-template-columns: minmax(0, 1fr); padding: 16px 0 }
+}
