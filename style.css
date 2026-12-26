@@ -58,6 +58,18 @@ img { display: block }
 .foot { padding: 28px var(--edge) 40px; display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 1rem; color: var(--quiet) }
 .foot span { margin-right: auto }
 
+/* ---------- the books ---------- */
+.books { background: #e7effa; padding: clamp(64px, 8vw, 136px) var(--edge); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 44px clamp(40px, 6vw, 112px); align-items: center }
+.books h2 { font-size: clamp(2.75rem, 5vw, 5rem) }
+.books p { margin-top: 22px; max-width: 31em; text-wrap: pretty }
+.hold { white-space: nowrap }
+.covers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px clamp(20px, 3vw, 48px); align-items: end }
+.covers figure { margin: 0 }
+.covers img { width: 100%; height: auto; border-radius: 3px; box-shadow: 0 1px 2px rgb(27 33 48 / .28), 0 18px 34px -16px rgb(27 33 48 / .42) }
+.covers figcaption { margin-top: 20px; color: var(--quiet) }
+.covers b { display: block; color: var(--ink); font: 400 1.5rem/1.15 Caslon, Georgia, serif; letter-spacing: -.012em; margin-bottom: 6px }
+.covers .buy { display: block; width: fit-content; margin-top: 8px; color: var(--ink); font-weight: 600 }
+
 /* ---------- how we work ---------- */
 .ways { padding: clamp(64px, 8vw, 136px) var(--edge) 0 }
 .ways h2 { font-size: clamp(2.5rem, 4.2vw, 4.2rem) }
@@ -100,7 +112,7 @@ img { display: block }
 /* ---------- support and privacy ---------- */
 .top { padding: 22px var(--edge); border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 32px }
 .top nav { display: flex; gap: clamp(18px, 2.4vw, 36px); font-size: 1.0625rem }
-.top nav a { text-decoration: none; padding: 6px 0 }
+.top nav a { text-decoration: none; padding: 6px 0; white-space: nowrap }
 .top nav a:hover, .top nav [aria-current] { text-decoration: underline }
 .brand { font-size: 1.75rem; text-decoration: none }
 .page { padding: clamp(40px, 6vw, 88px) var(--edge) clamp(56px, 8vw, 120px); max-width: calc(42rem + 2 * var(--edge)) }
@@ -114,7 +126,7 @@ img { display: block }
 .page b { font-weight: 600 }
 
 @media (max-width: 860px) {
-  .game, .firm, .intro { grid-template-columns: minmax(0, 1fr) }
+  .game, .firm, .intro, .books { grid-template-columns: minmax(0, 1fr) }
   .ways > div { grid-template-columns: minmax(0, 1fr) }
 }
 @media (max-width: 700px) {
@@ -134,6 +146,9 @@ img { display: block }
   .over h1 .amp { display: inline-block }
 }
 @media (max-width: 480px) {
+  .over nav .wide, .top nav .wide { display: none }
+  .top nav { font-size: 1rem; gap: 18px }
+  .covers { grid-template-columns: minmax(0, 1fr) }
   .foot span { flex: 1 0 100% }
   .firm dl > div { grid-template-columns: minmax(0, 1fr); padding: 16px 0 }
 }
