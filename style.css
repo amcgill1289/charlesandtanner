@@ -88,6 +88,9 @@ img { display: block }
 .turn img { width: 100%; max-width: 380px; height: auto; border-radius: clamp(18px, 2vw, 28px) }
 .turn:nth-child(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr) }
 .turn:nth-child(even) img { order: 1; justify-self: end }
+.crew { margin: 0 }
+.crew img { width: 100%; height: auto; border-radius: 4px }
+.crew figcaption { margin-top: 16px; color: #d9dde8 }
 .turn p { margin-top: 20px; max-width: 34em; color: #d9dde8 }
 .firm + .firm { padding-top: 0 }
 .told dt { color: var(--ink); font-weight: 600 }
