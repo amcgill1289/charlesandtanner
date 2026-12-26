@@ -11,6 +11,9 @@
   --quiet: #565f72;
   --line: #d6dae2;
   --straw: #dba24b;     /* the grass in the evening */
+  --sky: #e7effa;       /* the spotlight on the dancing dinosaur */
+  --pad: clamp(56px, 7.4vw, 124px);
+  --lift: 0 1px 2px rgb(27 33 48 / .26), 0 16px 30px -16px rgb(27 33 48 / .42);
   --edge: clamp(22px, 5.4vw, 88px);
   color-scheme: light;
 }
@@ -40,15 +43,25 @@ img { display: block }
 .over p { margin-top: clamp(14px, 2.4cqh, 28px); max-width: 44em; font-size: clamp(1.1875rem, 1.7cqw, 1.625rem); line-height: 1.45 }
 
 /* ---------- what we make ---------- */
-.game { background: var(--dusk); color: #fff; padding: clamp(64px, 8vw, 136px) var(--edge); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px clamp(40px, 6vw, 112px); align-items: center }
-.game h2 { font-size: clamp(2.75rem, 5vw, 5rem) }
-.game p { margin-top: 22px; max-width: 31em; color: #d9dde8 }
-.game .soon { margin-top: 16px; font-size: 1rem; color: #b4bbcc }
-.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.5vw, 24px) }
-.shots img { width: 100%; height: auto; border-radius: clamp(10px, 1.3vw, 20px) }
+.makes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.make { display: flex; flex-direction: column }
+.night { background: var(--dusk); color: #fff }
+.day { background: var(--sky) }
+.view { display: block; height: clamp(240px, 27vw, 560px) }
+.view > img { width: 100%; height: 100%; object-fit: cover }
+.pair { display: flex; align-items: flex-end; gap: clamp(16px, 2.2vw, 40px); padding: 0 var(--edge) }
+.view.pair > img { width: min(calc(50% - clamp(8px, 1.1vw, 20px)), 19vw, 380px); height: auto; border-radius: 3px; box-shadow: var(--lift) }
+.say { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(36px, 4.2vw, 72px) var(--edge) var(--pad) }
+.say h2 { font-size: clamp(2.5rem, 4.2vw, 4.2rem) }
+.say p { margin: 18px 0 30px; max-width: 29em; text-wrap: pretty }
+.night p { color: #d9dde8 }
+.say .get { margin-top: auto }
+.day .get, .titles .get { background: var(--ink); color: #fff }
+.day .get:hover, .titles .get:hover { background: #38415a }
+.hold { white-space: nowrap }
 
 /* ---------- the company ---------- */
-.firm { padding: clamp(64px, 8vw, 136px) var(--edge); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(40px, 6vw, 112px) }
+.firm { padding: var(--pad) var(--edge); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(40px, 6vw, 112px) }
 .firm h2 { font-size: clamp(2.5rem, 4.2vw, 4.2rem) }
 .firm dl > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 4px 24px; padding: 20px 0; border-top: 1px solid var(--line) }
 .firm dl > div:last-child { border-bottom: 1px solid var(--line) }
@@ -58,20 +71,21 @@ img { display: block }
 .foot { padding: 28px var(--edge) 40px; display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 1rem; color: var(--quiet) }
 .foot span { margin-right: auto }
 
-/* ---------- the books ---------- */
-.books { background: #e7effa; justify-content: space-between; padding: clamp(64px, 8vw, 136px) var(--edge); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 44px clamp(40px, 6vw, 112px); align-items: center }
-.books h2 { font-size: clamp(2.75rem, 5vw, 5rem) }
-.books p { margin-top: 22px; max-width: 31em; text-wrap: pretty }
-.hold { white-space: nowrap }
-.covers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px clamp(20px, 3vw, 48px); align-items: end; width: 100%; max-width: 600px; justify-self: end }
-.covers figure { margin: 0 }
-.covers img { width: 100%; height: auto; border-radius: 3px; box-shadow: 0 1px 2px rgb(27 33 48 / .28), 0 18px 34px -16px rgb(27 33 48 / .42) }
-.covers figcaption { margin-top: 20px; color: var(--quiet) }
-.covers b { display: block; color: var(--ink); font: 400 1.5rem/1.15 Caslon, Georgia, serif; letter-spacing: -.012em; margin-bottom: 6px }
-.covers .buy { display: block; width: fit-content; margin-top: 8px; color: var(--ink); font-weight: 600 }
+/* ---------- the page of the books ---------- */
+.shelf { background: var(--sky); padding: 0 var(--edge); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); grid-template-rows: 1fr auto; column-gap: clamp(24px, 5vw, 96px) }
+.shelf h1 { padding-top: clamp(48px, 7vw, 120px); font-size: clamp(3.25rem, 8.4vw, 8.5rem); line-height: .95; letter-spacing: -.022em; margin-left: -.04em }
+.shelf p { padding: clamp(18px, 2vw, 32px) 0 clamp(40px, 6vw, 104px); font-size: clamp(1.1875rem, 1.5vw, 1.4375rem); line-height: 1.5 }
+.shelf img { grid-area: 1 / 2 / 3 / 3; align-self: end; justify-self: center; width: 100%; max-width: 360px; height: auto; margin-top: clamp(24px, 3vw, 48px) }
+.titles { padding: var(--pad) var(--edge); display: grid; gap: clamp(56px, 6.6vw, 112px) }
+.titles article { display: grid; grid-template-columns: min(36%, 340px) minmax(0, 1fr); gap: clamp(28px, 6vw, 104px); align-items: center }
+.titles img { width: 100%; height: auto; border-radius: 3px; box-shadow: var(--lift) }
+.titles h2 { font-size: clamp(2.25rem, 3.8vw, 3.75rem) }
+.titles p { margin-top: 18px; max-width: 30em; text-wrap: pretty }
+.titles .small { font-size: 1rem; color: var(--quiet) }
+.titles .small span { white-space: nowrap }
 
 /* ---------- how we work ---------- */
-.ways { padding: clamp(64px, 8vw, 136px) var(--edge) 0 }
+.ways { padding: var(--pad) var(--edge) 0 }
 .ways h2 { font-size: clamp(2.5rem, 4.2vw, 4.2rem) }
 .ways > div { margin-top: clamp(28px, 3.4vw, 56px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(28px, 4vw, 72px) }
 .ways h3 { margin: 0; font: 600 1.25rem/1.3 Instrument, "Helvetica Neue", Arial, sans-serif }
@@ -83,11 +97,11 @@ img { display: block }
 .intro { padding: clamp(40px, 5.4vw, 92px) var(--edge) clamp(56px, 7vw, 120px); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px clamp(40px, 6vw, 112px); align-items: end }
 .intro h1 { font-size: clamp(3.5rem, 9.4vw, 9.5rem); line-height: .95; letter-spacing: -.022em; margin-left: -.04em }
 .intro p { font-size: clamp(1.1875rem, 1.5vw, 1.4375rem); line-height: 1.5; color: #d9dde8 }
-.get { display: inline-block; margin-top: 30px; background: #fff; color: var(--ink); font-weight: 600; line-height: 1.2; padding: 16px 28px; border-radius: 4px; text-decoration: none }
+.get { display: inline-block; white-space: nowrap; margin-top: 30px; background: #fff; color: var(--ink); font-weight: 600; line-height: 1.2; padding: 16px 28px; border-radius: 4px; text-decoration: none }
 .get:hover { background: #f0dcb8 }
 .intro .soon { margin-top: 16px; font-size: 1rem; color: #b4bbcc }
 
-.courses { padding: clamp(64px, 8vw, 136px) var(--edge) }
+.courses { padding: var(--pad) var(--edge) }
 .courses h2, .turn h2 { font-size: clamp(2.5rem, 4.2vw, 4.2rem) }
 .plates { margin-top: clamp(32px, 4vw, 64px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 4.4vw, 72px) clamp(20px, 3vw, 48px) }
 .plates figure { margin: 0 }
@@ -95,7 +109,7 @@ img { display: block }
 .plates figcaption { margin-top: 16px; color: var(--quiet) }
 .plates b { display: block; color: var(--ink); font: 400 1.875rem/1.1 Caslon, Georgia, serif; letter-spacing: -.012em; margin-bottom: 6px }
 
-.play { background: var(--dusk); color: #fff; padding: clamp(64px, 8vw, 136px) var(--edge); display: grid; gap: clamp(72px, 9vw, 152px) }
+.play { background: var(--dusk); color: #fff; padding: var(--pad) var(--edge); display: grid; gap: clamp(72px, 9vw, 152px) }
 .turn { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 40px clamp(40px, 7vw, 128px); align-items: center }
 .turn img { width: 100%; max-width: 380px; height: auto; border-radius: clamp(18px, 2vw, 28px) }
 .turn:nth-child(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr) }
@@ -117,18 +131,30 @@ img { display: block }
 .brand { font-size: 1.75rem; text-decoration: none }
 .page { padding: clamp(40px, 6vw, 88px) var(--edge) clamp(56px, 8vw, 120px); max-width: calc(42rem + 2 * var(--edge)) }
 .page h1 { font-size: clamp(2.5rem, 5.4vw, 4rem) }
-.page .lead { margin-top: 20px; font-size: 1.3125rem; line-height: 1.5; color: var(--quiet) }
+.page .lead { text-wrap: pretty; margin-top: 20px; font-size: 1.3125rem; line-height: 1.5; color: var(--quiet) }
 .page .lead a { color: var(--ink) }
 .page h2 { margin-top: 52px; font-size: 1.75rem; line-height: 1.15 }
+.page h3 { margin: 36px 0 0; font: 600 1.1875rem/1.35 Instrument, "Helvetica Neue", Arial, sans-serif }
+.page.help h2 { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--line); font-size: 2.125rem }
 .page p, .page ol { margin: 12px 0 0 }
 .page ol { padding-left: 1.3em }
 .page li + li { margin-top: 6px }
 .page b { font-weight: 600 }
 
 @media (max-width: 860px) {
-  .game, .firm, .intro, .books { grid-template-columns: minmax(0, 1fr) }
-  .covers { justify-self: start }
+  .firm, .intro { grid-template-columns: minmax(0, 1fr) }
   .ways > div { grid-template-columns: minmax(0, 1fr) }
+}
+@media (max-width: 760px) {
+  .makes { grid-template-columns: minmax(0, 1fr) }
+  .view { height: 58vw }
+  .view.pair { height: auto; padding-top: 44px }
+  .view.pair > img { width: calc(50% - 8px); max-width: 260px; height: auto }
+  .say .get { margin-top: 0 }
+  .shelf { grid-template-columns: minmax(0, 1fr) minmax(0, 150px); column-gap: 20px }
+  .shelf h1 { grid-column: 1 / 3; padding-top: 44px }
+  .shelf img { grid-area: 2 / 2 / 3 / 3; margin-top: 12px }
+  .shelf p { align-self: center; padding: 20px 0 32px }
 }
 @media (max-width: 700px) {
   .lede img { aspect-ratio: 3 / 2 }
@@ -147,12 +173,8 @@ img { display: block }
   .over h1 .amp { display: inline-block }
 }
 @media (max-width: 480px) {
-  .over nav .wide, .top nav .wide { display: none }
-  .top nav { font-size: 1rem; gap: 18px }
-  .books { gap: 32px }
-  .covers { gap: 0 18px; align-items: start }
-  .covers figcaption { margin-top: 14px; font-size: 1rem; line-height: 1.45 }
-  .covers b { font-size: 1.3125rem }
+  .titles article { grid-template-columns: minmax(0, 1fr); gap: 24px }
+  .titles img { max-width: 220px }
   .foot span { flex: 1 0 100% }
   .firm dl > div { grid-template-columns: minmax(0, 1fr); padding: 16px 0 }
 }
